@@ -1,0 +1,9 @@
+from helpers import ml
+Q = [
+ (124, "Which war fought in India was part of the Seven Years' War?", ["First Carnatic War", "Second Carnatic War", "Third Carnatic War", "Battle of Ambur"]),
+ (125, "Who was the Mughal emperor who sent Raja Ram mohan Roy as an ambassador to England to increase the pension given by the British for six years and royal allowance?", ["Akbar II", "Bahadur Shah Zafar II", "Second Shah Alam", "Jahandar Shah"]),
+ (126, "Match the following regarding the Revolt of 1857:" + ml(["A) 1857", "B) Indian Mutiny", "C) Notes on the Revolt in the North-West Provinces of India", "D) The Indian War of Independence"], ["1. Charles Raikes", "2. V.D. Savarkar", "3. G.B. Malleson", "4. S.N. Sen"], "Book", "Author"), ["A-4, B-3, C-2, D-1", "A-4, B-3, C-1, D-2", "A-3, B-4, C-1, D-2", "A-3, B-4, C-2, D-1"]),
+ (127, "Match the following:" + ml(["A) Raja Ram Mohan Roy", "B) Keshav Chandra Sen", "C) Ishwar Chandra Vidyasagar", "D) Lala Lajpat Rai"], ["1. Vedanta College", "2. Indian Reform Association", "3. Bethune College", "4. Oriental College"], "Social Reformers", "Institution Founded"), ["A-1, B-2, C-3, D-4", "A-3, B-1, C-4, D-2", "A-4, B-3, C-1, D-2", "A-3, B-1, C-2, D-4"]),
+ (128, "Match List-1 with List-2 regarding the Indian National Congress sessions:" + ml(["A) 1923", "B) 1924", "C) 1929", "D) 1938"], ["1. Mohammad Ali", "2. Gandhiji", "3. Jawaharlal Nehru", "4. Subhash Chandra Bose"], "List-1 (Year)", "List-2 (President)"), ["A-3, B-4, C-1, D-2", "A-1, B-2, C-3, D-4", "A-1, B-2, C-4, D-3", "A-1, B-4, C-3, D-2"]),
+ (129, "Identify the correct statement(s) regarding Balagangadhara Tilak from the following:\nA) He organized the Ganesh festival in 1893 and the Shivaji festival in 1895.\nB) Balagangadhara Tilak was the first leader in the history of the national movement to be imprisoned.\nC) He established the 'Paisa Fund' for India's industrial development.", ["A only", "B only", "A, B and C", "C only"]),
+]

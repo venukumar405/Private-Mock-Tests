@@ -1,0 +1,10 @@
+from helpers import ml
+Q = [
+ (117, "Match the following correctly regarding the Council of Ministers during the Gupta period:" + ml(["A) Mahapratihara", "B) Mahadandanayaka", "C) Dandapashadhikarana", "D) Haranaka"], ["1. Supervision of the royal inner chambers", "2. Chief Justice", "3. Police officer", "4. Tax collection officer"], "List 1", "List 2"), ["A-1, B-2, C-3, D-4", "A-4, B-1, C-3, D-2", "A-4, B-2, C-3, D-1", "A-1, B-3, C-2, D-4"]),
+ (118, "Who among the following went to assist the Chalukya king Vikramaditya II, invaded the Western Gangas to punish them, and died in the 'Battle of Vilindai' that took place there?", ["Parameshwara Varma II", "Narasimha Varma II", "Nandi Varma II", "Nandi Varma III"]),
+ (119, "Which of the following rulers was called the 'Prince of Moneyers' by historians?", ["Firoz Tughlaq", "Muhammad bin Tughlaq", "Alauddin Khilji", "Sikandar Lodi"]),
+ (120, "Which of the following statements regarding the Bahmani Sultanate is incorrect?", ["The Bahmani Sultanate was founded by Ala-ud-Din Hasan Bahman Shah in 1327.", "Among all the Bahmani Sultans, Shihab-ud-Din Mahmud reigned for the longest period.", "Mahmud Gawan was appointed as Prime Minister during the reign of Sultan Muhammad Shah III.", "Kalimullah Shah was the last Sultan of the Bahmani Sultanate."]),
+ (121, "Match List-1 (Divisions of the Mughal Empire) correctly with List-2 (Head/Official):" + ml(["A) Subahs", "B) Sarkar", "C) Pargana", "D) Village"], ["1. Subahdar", "2. Faujdar", "3. Kanungo / Shiqdar", "4. Muqaddam, Patwari"], "List-1 (Division)", "List-2 (Head)"), ["A-1, B-2, C-3, D-4", "A-4, B-1, C-3, D-2", "A-4, B-2, C-3, D-1", "A-1, B-3, C-2, D-4"]),
+ (122, "Which of the following is incorrect?", ["Persian was the official language during the Delhi Sultanate period.", "Amir Khusrau was the most prominent poet of the Delhi Sultanate era.", "Amir Khusrau lived through the reigns of rulers ranging from Balban's son Muhammad to Ghiyas-ud-din.", "Amir Khusrau wrote the history of Muhammad bin Tughlaq."]),
+ (123, "In which region did Razia Sultana and Altunia die in 1240 AD?", ["Pituri", "Kaithal", "Rampur", "Lahore"]),
+]

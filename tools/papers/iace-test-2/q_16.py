@@ -1,0 +1,10 @@
+from helpers import ml
+Q = [
+ (125, "Arrange the following battles of Babur in chronological order:\nA) Battle of Ghagra\nB) First Battle of Panipat\nC) Battle of Chanderi\nD) Battle of Khanwa", ["D, B, A, C", "B, D, C, A", "C, A, B, D", "A, D, C, B"]),
+ (126, "The last Subedar of Bengal, who was appointed by Mughal Emperor.", ["Murshid Quli Khan", "Sarfaraz Khan", "Shuja-ud-Din Muhammad Khan", "Alivardi Khan"]),
+ (127, "Which one of the following pairs is correctly matched?", ["Battle of Buxar - Mir Jafar Vs Clive", "Battle of Wandiwash - French Vs East India Company", "Battle of Chillianwala - Dalhousie Vs Marathas", "Battle of Khurda - Nizam Vs East India Company"]),
+ (128, "Match List-I with List-II and select the correct answer using the code given below the lists:" + ml(["A) Treaty of Allahabad", "B) Treaty of Manglore", "C) Treaty of Salbai", "D) Treaty of Madras"], ["1. 1782", "2. 1784", "3. 1769", "4. 1765"], "List - I", "List - II"), ["A-4, B-2, C-3, D-1", "A-2, B-4, C-3, D-1", "A-4, B-2, C-1, D-3", "A-2, B-4, C-1, D-3"]),
+ (129, "Match List-I with List-II and select the correct answer from the codes given below:" + ml(["A) Hindu", "B) Sudharak", "C) Voice of India", "D) Bengalaee"], ["1. Dadabhai Naoroji", "2. Gopal Ganesh Agarkar", "3. G. Subramaniya Iyer", "4. Surendra Nath Banerjee"], "List - I (Newspaper)", "List - II (Editors)"), ["A-1, B-2, C-3, D-4", "A-1, B-3, C-2, D-4", "A-2, B-3, C-1, D-4", "A-3, B-2, C-1, D-4"]),
+ (130, "Who among the following never presided over a Session of India National Congress?", ["Lala Lajpat Rai", "Bal Gangadhar Tilak", "Gopal Krishna Gokhale", "Subhash Chandra Bose"]),
+ (131, "Match List-I with List-II and select the correct answer:" + ml(["A) Abhinav Bharat Society", "B) Anushilan Samiti", "C) Gadar Party", "D) Swaraj Party"], ["1. Sri Aurobindo Ghosh", "2. Lala Hardayal", "3. C.R. Das", "4. V.D. Savarkar"], "List-I", "List-II"), ["A-4, B-1, C-3, D-2", "A-1, B-4, C-3, D-2", "A-1, B-4, C-2, D-3", "A-4, B-1, C-2, D-3"]),
+]

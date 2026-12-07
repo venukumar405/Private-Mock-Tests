@@ -1,0 +1,12 @@
+Q = [
+ (33, "In a cylindrical vessel of height 21cm and radius 6cm, seven spheres of radius 3cm were kept. The amount of water that required to fill the cylindrical vessel (in cubic cm) is:", ["1584", "1620", "1450", "1728"]),
+ (34, "The number of primes between 50 and 100 that remain primes when their digits are reversed is:", ["3", "4", "5", "6"]),
+ (35, "A shopkeeper sold a mobile at a profit of 10% to a second shopkeeper. The second shopkeeper sold it to a third shopkeeper at a profit of 5%. If the third shopkeeper paid Rs.3465, the cost price of the mobile for the first shopkeeper (in Rs.) is:", ["3200", "3100", "3000", "2800"]),
+ (36, "Pipe A alone can fill a tank in 20 minutes. Pipe B alone can fill the same tank in 30 minutes. Pipe A alone is opened for x minutes and Pipe B alone is opened for y minutes to fill the tank in 26 minutes. Then find the value of |x - y| (in minutes).", ["8", "10", "12", "14"]),
+ (37, "The marked price of an article is Rs.1200 and a customer buys it for Rs.816 after two successive discounts. If the discount offered at the second time is 15%, then the discount offered at first is:", ["15%", "18%", "20%", "25%"]),
+ (38, "Three persons A, B and C have started a business with a total investment of Rs.6 lakhs. In this A invested Rs.60,000 more than B, while B's investment is Rs.30,000 more than that of C. If the share of B in the year-end profit is Rs.38,000, then the share (in Rs.) of A in the profit is:", ["Rs.40,000", "Rs.50,000", "Rs.55,000", "Rs.32,000"]),
+ (39, "Rs.12,600 is to be distributed to three persons P, Q and R. Q receives 1/3 of what P and R receive together and P receives 2/7 of what Q and R receive together. Then, P receives the amount (in Rs.) is:", ["Rs.2800", "Rs.3150", "Rs.3500", "Rs.4200"]),
+ (40, "Simplify :\n36({3/4} <i>of</i> {8/9} + 7 − {2/3} × {5/8} ÷ {15/16})", ["260", "520", "340", "220"]),
+ (41, "A and B are at points P and Q respectively. The destinations of A and B are Q and P respectively. Both of them started at the same time in the opposite directions on the same route. After some time they met each other at the point R. A and B take respectively 9 hours and 16 hours to reach their destination from R. If the speed of A is 60 kmph then the speed of B (in kmph) is:", ["40", "45", "50", "80"]),
+ (42, "A can complete a work in 24 days. A works for 6 days and stops doing the work. B completes the remaining work in 9 days. If A and B work together, how long will they take to complete the work?", ["10 days", "9{1/2} days", "8 days", "7{1/2} days"]),
+]

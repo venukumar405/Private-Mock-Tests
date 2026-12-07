@@ -1,0 +1,10 @@
+from helpers import ml
+Q = [
+ (80, "Equinox, the two periods in the year when day and night are equal, occurs on:", ["21 March and 23 September", "22 February and 23 August", "15 October and 23 April", "22 July and 22 December"]),
+ (81, "Match List-I with List-II and select the correct answer from the codes given below:" + ml(["A) Pacific Ocean", "B) Atlantic Ocean", "C) Indian Ocean", "D) Arctic Ocean"], ["1. Java Trench", "2. Eurasian Basin", "3. Mariana Trench", "4. Puerto Rico Trench"], "List - I (Ocean)", "List - II (Deepest Point)"), ["A-4, B-3, C-2, D-1", "A-3, B-4, C-1, D-2", "A-1, B-3, C-4, D-2", "A-2, B-4, C-3, D-1"]),
+ (82, "Match List-I with List-II and select the correct answer from the codes given below:" + ml(["A) Western Ghat", "B) South-east Rajasthan", "C) North-east India", "D) Madhya Pradesh and Chhattisgarh"], ["1. Dahiya", "2. Waltre", "3. Jhum", "4. Kumari"], "List - I", "List - II"), ["A-4, B-2, C-3, D-1", "A-4, B-3, C-2, D-1", "A-3, B-4, C-1, D-2", "A-3, B-2, C-1, D-4"]),
+ (83, "Which of the following is the largest lagoon lake situated on the east coast of India?", ["Pulicat", "Chilika", "Kolleru", "Kilivali"]),
+ (84, "Eight friends P, Q, R, S, T, U, V and W are playing a Merry-go-round, and all of them are standing around a circle facing the center but not in the same order.\nR is standing second to the right of W and opposite U. T is standing exactly between U and W. S is standing third to the left of T. V is not an immediate neighbor of R. The number of persons standing between U and P is more when counted from the left of U than to the right of U.\nWho is standing immediately left of P?", ["R", "W", "Q", "S"]),
+ (85, "Each consonant of the word 'GLOOMING' is changed to the previous letter in the English alphabetical series and each vowel is changed to the next letter in the English alphabetical series then which letter will be the third from the right end?", ["P", "J", "L", "K"]),
+ (86, "In a certain code language, 'LASTS' is written as NCQVU. How will 'PORUS' be written in that language?", ["SQPWK", "RQPWU", "RQTTU", "RQTWU"]),
+]

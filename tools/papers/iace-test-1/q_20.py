@@ -1,0 +1,11 @@
+from helpers import ml
+Q = [
+ (142, "Which of the following symbols appeared on the gold gadyanam (coin) of the Kakatiyas?", ["Varaham", "Vrishabham", "Garuda", "Hamsa"]),
+ (143, "Which of the following statements regarding the Dharmapuri Buddhist Stupa are correct?\nA) Dharmapuri Buddhist Stupa is an important Buddhist heritage site of Telangana.\nB) It is located in Jagtial district of Telangana.\nC) The site contains archaeological remains associated with the early Buddhist period.", ["A and C only", "A, B and C", "A and B only", "B and C only"]),
+ (144, "The Nizam of Hyderabad entered into what agreement with India in November 1947 for a period of one year while negotiations with the Indian Government continued?", ["Instrument of Accession", "Instrument of Surrender", "Standstill Agreement", "Subsidiary Alliance"]),
+ (145, "Who was the Mughal emperor when Golconda was annexed to the Mughal Empire in 1687?", ["Jahangir", "Aurangzeb", "Bahadur Shah I", "Akbar"]),
+ (146, "Which institution was established in Hyderabad in 1901 with the objective of promoting Telugu language and literature?", ["Telangana Sahitya Akademi", "Sri Krishnadevaraya Andhra Bhasha Nilayam", "Vijnana Chandrika Grantha Mandali", "Andhra Mahasabha"]),
+ (147, "In the context of the 1936 movement against the Nizam and the proposed constitutional reforms, which leader was instrumental in turning the Andhra Mahasabha towards left politics and played an important role in the Telangana peasants' struggle?", ["Ravi Narayana Reddy", "K.V.Ranga Reddy", "Madapati Hanumantha Rao", "Swami Ramananda Theertha"]),
+ (148, "The Telangana Regional Committee was established as part of which agreement?", ["Gentlemen's Agreement", "Sri Bagh Pact", "Lucknow Pact", "Delhi Agreement"]),
+ (149, "Match List-I with List-II regarding political developments in Telangana during the Mughal and early Asaf Jahi period:" + ml(["A) Rustam Dil Khan", "B) Aurangzeb", "C) Mubariz Khan", "D) Nizam-ul-Mulk"], ["1. Annexation of Golconda to the Mughal Empire in 1687", "2. Defeat at Shakarkheda in 1724", "3. Removal as Deputy Governor and appointment of Saiyyad Muzaffar Khan in 1703", "4. Establishment of autonomous rule in the Deccan in 1724"], "List-I (Person)", "List-II (Political development)"), ["A-3, B-1, C-2, D-4", "A-3, B-2, C-1, D-4", "A-1, B-3, C-4, D-2", "A-4, B-1, C-2, D-3"]),
+]

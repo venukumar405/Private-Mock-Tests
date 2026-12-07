@@ -1,0 +1,10 @@
+Q = [
+ (189, "Which of the following is NOT a founding member of the South Asian Association for Regional Cooperation (SAARC)?", ["Bhutan", "Nepal", "China", "Sri Lanka"]),
+ (190, "Which of the following statements are correct?\nA) The 18th BRICS Summit was held in New Delhi in September 2026.\nB) India chaired the BRICS for the fourth time in September 2026.\nC) India's BRICS Chairship in 2026 was guided by the theme \"Building for Resilience, Innovation, Cooperation and Sustainability\".\nD) The logo for India's BRICS Chairship in 2026 featured a lotus with the word \"Namaste\" at its centre.\nSelect the correct answer using the code given below:", ["A, B, C and D", "A, C and D only", "B, C and D only", "A and B only"]),
+ (191, "The headquarters of the International Union for Conservation of Nature (IUCN) is located in which of the following countries?", ["France", "Switzerland", "Japan", "Mexico"]),
+ (192, "With reference to the flash floods in Nepal in August 2026, which one of the following pairs of rivers was directly affected by the major flood surge?", ["Gomti and Bagmati", "Bhote Koshi and Trishuli", "Phalgu and Bagmati", "Punpun and Phalgu"]),
+ (193, "Which of the following states launched 'Indira Soura Giri Jala Vikasam' in 2025 to provide free solar pumps for irrigating horticultural crops?", ["Telangana", "Punjab", "Kerala", "Maharashtra"]),
+ (194, "In August 2026, which city hosted the 17th session of the Conference of the Parties to the United Nations Convention to Combat Desertification, held under the theme \"Restoring Land. Restoring Hope.\"?", ["Bishkek", "Ulaanbaatar", "Dushanbe", "Astana"]),
+ (195, "The 2026 FIFA World Cup was notable for which distinctive feature in its tournament format?", ["It featured 32 teams across two host nations", "It featured 40 teams across three host nations", "It featured 48 teams across three host nations", "It featured 48 teams across four host nations"]),
+ (196, "At what level did the Reserve Bank of India's Monetary Policy Committee (MPC) keep the policy repo rate unchanged at its August 2026 meeting?", ["4.75%", "5.00%", "5.25%", "7.00%"]),
+]

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>%%TITLE%%</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* exam hall, calm and exact · an OMR/CBT console · police navy + khaki accent · Noto Sans */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#0f1420);--card:light-dark(#fff,#171e2c);--ink:light-dark(#141a26,#e6e9ef);
+--mut:light-dark(#5b6476,#9aa3b5);--line:light-dark(#dfe3ea,#2a3346);--nav:#14295c;--acc:#b8860b;--ok:#15803d;--bad:#c0262d;--rev:#7c3aed;--ans:#15803d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--nav);color:#fff;padding:12px max(3vw,14px);display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header h1{font-size:17px;margin:0;flex:1}
+header a.home{color:#fff;text-decoration:none;font-size:14px;border:1px solid #ffffff55;border-radius:8px;padding:6px 10px}
+.tm{font:700 20px ui-monospace,monospace;background:#0b1a3d;padding:4px 12px;border-radius:8px}
+.tm.low{background:var(--bad)}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;min-height:44px}
+button.pri{background:var(--nav);color:#fff;border-color:var(--nav)}
+button.acc{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{max-width:1240px;margin:0 auto;padding:16px max(3vw,12px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.intro h2{font-size:30px;line-height:1.1;margin:0 0 6px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.rules div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.rules b{display:block;font-size:24px;color:var(--nav)}
+:root[data-theme=dark] .rules b{color:#9db4ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rules b{color:#9db4ff}}
+table.sec{border-collapse:collapse;width:100%;font-size:14.5px}table.sec td,table.sec th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+table.sec td.n{text-align:right;font-variant-numeric:tabular-nums}
+.exam{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}.tabs button{flex:none;font-size:13px;min-height:36px;padding:6px 10px}
+.tabs button.on{background:var(--nav);color:#fff;border-color:var(--nav)}
+.qhead{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:14px;margin-bottom:8px}
+.st{font-size:17px;font-weight:600;margin:0 0 8px}.sl p{margin:3px 0 3px 4px}
+table.ml{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}table.ml th,table.ml td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+table.ml th{background:light-dark(#eef1f6,#1f2738)}
+.psg{border:1px solid var(--line);border-radius:10px;padding:4px 14px;margin:0 0 12px;background:light-dark(#fafbfd,#121826);font-size:15px}
+.psg summary{cursor:pointer;font-weight:600;padding:6px 0}.psg p{margin:6px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.8em;line-height:1.05;margin:0 2px}
+.fr sup{border-bottom:1px solid currentColor;padding:0 2px}.fr sup,.fr sub{vertical-align:baseline;font-size:1em}
+.net{display:grid;gap:0;margin:10px 0}.net i{font-style:normal;height:46px;display:grid;place-items:center;border:1.5px solid var(--ink);margin:-.75px;font-weight:600}.net i.e{border-color:transparent}
+.figs{display:flex;flex-wrap:wrap;margin:10px 0}.figs .box{margin-right:-1.5px}
+.box{display:inline-grid;grid-template-columns:repeat(3,22px);grid-template-rows:repeat(3,22px);border:1.5px solid var(--ink);padding:4px;font-weight:700;vertical-align:middle}
+.box i{font-style:normal;display:grid;place-items:center}.box .tl{grid-area:1/1}.box .tr{grid-area:1/3}.box .c{grid-area:2/2}.box .bl{grid-area:3/1}.box .br{grid-area:3/3}
+.box.q{display:inline-grid;place-items:center;width:76px;height:76px;font-size:22px}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;width:100%;padding:10px 12px}
+.opt .k{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--mut);display:grid;place-items:center;font-weight:700;font-size:14px}
+.opt.sel{border-color:var(--nav);background:light-dark(#e8eefc,#1c2a4d)}.opt.sel .k{background:var(--nav);border-color:var(--nav);color:#fff}
+.opt.right{border-color:var(--ok);background:light-dark(#e6f6ec,#0f2a1a)}.opt.right .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:light-dark(#fdeaea,#331517)}.opt.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.pal{position:sticky;top:76px}.pal h3{margin:0 0 8px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;max-height:52vh;overflow:auto;padding:2px}
+.grid button{min-height:32px;padding:0;font-size:12px;border-radius:6px}
+.grid button.a{background:var(--ans);color:#fff;border-color:var(--ans)}
+.grid button.r{background:var(--rev);color:#fff;border-color:var(--rev)}
+.grid button.v:not(.a):not(.r){border-color:var(--bad);color:var(--bad)}
+.grid button.cur{outline:3px solid var(--acc);outline-offset:1px}
+.grid button.ok{background:var(--ok);color:#fff}.grid button.no{background:var(--bad);color:#fff}
+.leg{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:12.5px;color:var(--mut);margin:10px 0}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.cnt{font-size:13.5px;margin:6px 0 10px;color:var(--mut)}
+.exp{margin-top:12px;padding:10px 12px;border-radius:8px;background:light-dark(#f0fdf4,#0f2a1a);font-size:15px}
+.big{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}.big div{flex:1 1 140px;border:1px solid var(--line);border-radius:10px;padding:12px}
+.big b{display:block;font-size:clamp(26px,5vw,40px);line-height:1.1}
+.score b{color:var(--nav)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.hide{display:none!important}
+.modal{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:10;padding:16px}
+.modal .card{max-width:440px}
+@media(max-width:900px){.exam{grid-template-columns:1fr}.pal{position:static}.grid{grid-template-columns:repeat(10,1fr);max-height:none}}
+@media(max-width:520px){.grid{grid-template-columns:repeat(7,1fr)}.intro h2{font-size:24px}header h1{font-size:15px}}
+</style></head><body>
+<header>%%BACK%%<h1>%%TITLE%%</h1><span class="tm hide" id="tm">3:00:00</span><button class="acc" id="submit">Submit</button></header>
+<main>
+<section id="intro" class="card intro">
+ <h2>%%TITLE%% · %%N%% questions · 3 hours</h2>
+ <div class="rules"><div><b>%%N%%</b>questions</div><div><b>180</b>minutes</div><div><b>+1</b>for each correct answer</div><div><b>−0.2</b>for each wrong answer</div><div><b>0</b>for an unattempted question</div></div>
+ <table class="sec"><thead><tr><th>Subject</th><th>Questions</th><th>Count</th></tr></thead><tbody>%%ROWS%%</tbody></table>
+ <p class="cnt">Tap an option to answer; keys 1–4 and ← → also work. Your answers are saved in this browser, so you can close and resume. The answer key appears only after you submit, and the test submits itself when the 3 hours run out.</p>
+ <button class="pri" id="startbtn">Start test</button>
+</section>
+<section id="exam" class="hide">
+ <div class="tabs" id="tabs"></div>
+ <div class="exam">
+  <div class="card"><div class="qhead"><b id="qno"></b><span id="qsec"></span></div><div id="qbody"></div><div class="opts" id="opts"></div><div class="exp hide" id="exp"></div>
+   <div class="ctl"><button id="prev">← Previous</button><button id="mark">Mark for review</button><button id="clear">Clear response</button><button class="pri" id="next">Save &amp; next →</button></div></div>
+  <aside class="card pal"><h3>Question palette</h3><p class="cnt" id="cnt"></p>
+   <div class="leg"><span><i style="background:var(--ans)"></i>Answered</span><span><i style="background:var(--rev)"></i>Marked</span><span><i style="border:2px solid var(--bad)"></i>Seen, not answered</span></div>
+   <div class="grid" id="grid"></div></aside>
+ </div>
+</section>
+<section id="result" class="hide">
+ <div class="card"><h2 style="margin:0">Your result</h2><div class="big" id="rbig"></div>
+ <table class="sec" id="rsec"></table>
+ <div class="ctl"><button class="pri" data-rv="all">Review all answers</button><button data-rv="wrong">Review wrong answers</button><button data-rv="skip">Review unattempted</button><button id="retake">Retake test</button></div></div>
+</section>
+</main>
+<div class="modal hide" id="modal"><div class="card"><p id="mtext"></p><div class="ctl"><button id="mno">Keep working</button><button class="acc" id="myes">Submit</button></div></div></div>
+<script>
+{
+const Q=%%Q%%, P=%%P%%, SECS=%%SECS%%, SUBJ=%%SUBJ%%, N=Q.length, DUR=180*60, KEY="%%KEY%%";
+const fresh=()=>({ans:Array(N).fill(0),rev:Array(N).fill(false),vis:Array(N).fill(false),cur:0,left:DUR,done:false,started:false,end:0});
+let st=fresh();
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.ans&&s.ans.length===N)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+let timer=null, reviewFilter="all";
+function fmt(s){s=Math.max(0,s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h+":"+String(m).padStart(2,"0")+":"+String(x).padStart(2,"0")}
+function secOf(i){return SECS.findIndex(s=>i>=s[1]&&i<=s[2])}
+function show(v){["intro","exam","result"].forEach(k=>$(k).classList.toggle("hide",k!==v));window.scrollTo(0,0)}
+function tabs(){$("tabs").innerHTML=SECS.map((s,k)=>`<button data-k="${k}" class="${secOf(st.cur)===k?"on":""}">${s[0]} (${s[1]+1}–${s[2]+1})</button>`).join("");
+ $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>go(SECS[+b.dataset.k][1]));
+ const on=$("tabs").querySelector(".on");if(on)on.scrollIntoView({block:"nearest",inline:"nearest"})}
+function render(){
+ const i=st.cur,q=Q[i];st.vis[i]=true;
+ $("qno").textContent="Question "+(i+1)+" of "+N;$("qsec").textContent=q.sec;
+ $("qbody").innerHTML=(q.p?`<details class="psg" open><summary>Read the passage</summary>${P[q.p]}</details>`:"")+q.h;
+ $("opts").innerHTML=q.o.map((o,j)=>{let c="opt";if(st.done){if(j+1===q.a)c+=" right";else if(st.ans[i]===j+1)c+=" wrong"}else if(st.ans[i]===j+1)c+=" sel";
+  return `<button class="${c}" data-j="${j+1}"><span class="k">${j+1}</span><span>${o}</span></button>`}).join("");
+ if(!st.done)$("opts").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{st.ans[i]=+b.dataset.j;save();render()});
+ $("exp").classList.toggle("hide",!st.done);
+ if(st.done){const u=st.ans[i];$("exp").innerHTML=`<b>Key: (${q.a})</b> ${u?(u===q.a?"— you got it right (+1).":"— you chose ("+u+"), −0.2."):"— not attempted (0)."}`}
+ $("mark").classList.toggle("hide",st.done);$("clear").classList.toggle("hide",st.done);
+ $("mark").textContent=st.rev[i]?"Unmark review":"Mark for review";
+ tabs();pal();save()}
+function pal(){
+ const idx=[...Array(N).keys()].filter(i=>!st.done||reviewFilter==="all"||(reviewFilter==="wrong"&&st.ans[i]&&st.ans[i]!==Q[i].a)||(reviewFilter==="skip"&&!st.ans[i]));
+ $("grid").innerHTML=idx.map(i=>{let c=[];if(st.done){c.push(!st.ans[i]?"":st.ans[i]===Q[i].a?"ok":"no")}else{if(st.ans[i])c.push("a");if(st.rev[i])c.push("r");if(st.vis[i])c.push("v")}
+  if(i===st.cur)c.push("cur");return `<button class="${c.join(" ")}" data-i="${i}">${i+1}</button>`}).join("");
+ $("grid").querySelectorAll("button").forEach(b=>b.onclick=()=>go(+b.dataset.i));
+ const a=st.ans.filter(Boolean).length,r=st.rev.filter(Boolean).length;
+ $("cnt").textContent=st.done?`Showing ${idx.length} questions`:`Answered ${a} · Not answered ${N-a} · Marked ${r}`}
+function go(i){st.cur=Math.max(0,Math.min(N-1,i));render()}
+function tick(){if(st.done)return;st.left=Math.round((st.end-Date.now())/1000);$("tm").textContent=fmt(st.left);$("tm").classList.toggle("low",st.left<600);
+ if(st.left<=0){finish();return}if(st.left%15===0)save()}
+function start(){if(!st.started){st.started=true;st.end=Date.now()+DUR*1000}else if(!st.end){st.end=Date.now()+st.left*1000}
+ show("exam");$("tm").classList.remove("hide");render();clearInterval(timer);timer=setInterval(tick,1000);tick()}
+function finish(){st.done=true;st.left=Math.max(0,st.left);clearInterval(timer);save();result()}
+function result(){
+ let c=0,w=0;const per={};SUBJ.forEach(s=>per[s]={c:0,w:0,n:0});
+ Q.forEach((q,i)=>{const p=per[q.sec];p.n++;if(!st.ans[i])return;if(st.ans[i]===q.a){c++;p.c++}else{w++;p.w++}});
+ const sc=(c-0.2*w);st.score=+sc.toFixed(1);save();$("tm").classList.add("hide");
+ $("rbig").innerHTML=`<div class="score"><b>${sc.toFixed(1)}</b>score out of ${N}</div><div><b>${c}</b>correct (+${c})</div><div><b>${w}</b>wrong (−${(0.2*w).toFixed(1)})</div><div><b>${N-c-w}</b>not attempted</div>`;
+ $("rsec").innerHTML=`<thead><tr><th>Subject</th><th>Qs</th><th>Correct</th><th>Wrong</th><th>Score</th><th style="width:30%">Accuracy</th></tr></thead><tbody>`+
+  SUBJ.map(s=>{const p=per[s],v=p.c-0.2*p.w,acc=p.c+p.w?Math.round(100*p.c/(p.c+p.w)):0;return `<tr><td>${s}</td><td class="n">${p.n}</td><td class="n">${p.c}</td><td class="n">${p.w}</td><td class="n">${v.toFixed(1)}</td><td><div class="bar"><i style="width:${acc}%"></i></div> ${acc}%</td></tr>`}).join("")+"</tbody>";
+ show("result")}
+function review(f){reviewFilter=f;show("exam");const first=[...Array(N).keys()].find(i=>f==="all"||(f==="wrong"&&st.ans[i]&&st.ans[i]!==Q[i].a)||(f==="skip"&&!st.ans[i]));go(first??0)}
+$("startbtn").onclick=start;
+$("prev").onclick=()=>go(st.cur-1);$("next").onclick=()=>go(st.cur+1);
+$("clear").onclick=()=>{st.ans[st.cur]=0;render()};
+$("mark").onclick=()=>{st.rev[st.cur]=!st.rev[st.cur];if(!st.rev[st.cur])render();else go(st.cur+1)};
+$("submit").onclick=()=>{if(st.done){result();return}if(!st.started){start();return}const a=st.ans.filter(Boolean).length;$("mtext").textContent=`You have answered ${a} of ${N} questions, with ${fmt(st.left)} left. Submit the test?`;$("modal").classList.remove("hide")};
+$("mno").onclick=()=>$("modal").classList.add("hide");$("myes").onclick=()=>{$("modal").classList.add("hide");finish()};
+document.querySelectorAll("[data-rv]").forEach(b=>b.onclick=()=>review(b.dataset.rv));
+$("retake").onclick=()=>{st=fresh();reviewFilter="all";save();show("intro");$("startbtn").textContent="Start test"};
+document.addEventListener("keydown",e=>{if($("exam").classList.contains("hide"))return;if(e.key==="ArrowRight")go(st.cur+1);if(e.key==="ArrowLeft")go(st.cur-1);
+ if(!st.done&&"1234".includes(e.key)){st.ans[st.cur]=+e.key;render()}});
+st.end=0;
+$("tm").textContent=fmt(st.left);
+if(st.done){result()}else if(st.started){$("startbtn").textContent="Resume test ("+fmt(st.left)+" left)"}
+}
+</script>
+%%NAV%%
+</body></html>

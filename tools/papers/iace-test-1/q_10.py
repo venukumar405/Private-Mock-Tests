@@ -1,0 +1,7 @@
+from helpers import ml
+Q = [
+ (83, "Match the lists given below:" + ml(["A) Mistral", "B) Puna", "C) Bora", "D) Pampero"], ["1. France", "2. Peru", "3. Balkan Peninsula", "4. Argentina and Uruguay"], "List-I (Cold Winds)", "List-II (Location)"), ["A-1, B-2, C-3, D-4", "A-4, B-1, C-3, D-2", "A-4, B-2, C-3, D-1", "A-1, B-3, C-2, D-4"]),
+ (84, "Refer to the following series and answer the question (all numbers are single digit numbers only).\n(Left) 5 6 9 7 4 5 3 7 8 3 4 2 1 5 7 9 8 1 2 3 4 3 6 2 1 5 7 (Right)\nHow many such odd digits are there each of which is immediately preceded by an even digit and also immediately followed by an odd digit?", ["2", "4", "1", "3"]),
+ (85, "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements.\n<b>Statements:</b>\nAll waffles are corianders.\nAll foams are corianders.\n<b>Conclusions:</b>\nI) Some waffles are foams.\nII) Some corianders are foams.", ["Both conclusions (I) and (II) follow.", "Neither conclusion (I) nor (II) follows.", "Only conclusion (II) follows.", "Only conclusion (I) follows."]),
+ (86, "In a certain code language,\nA + B means 'A is the son of B'\nA - B means 'A is the brother of B'\nA × B means 'A is the wife of B'\nA ÷ B means 'A is the father of B'\nBased on the above, how is P related to T if 'P × Q - R + S ÷ T'?", ["Brother's wife", "Brother's wife's mother", "Sister", "Mother"]),
+]

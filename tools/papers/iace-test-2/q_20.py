@@ -1,0 +1,10 @@
+Q = [
+ (158, "Who among the following was not a signatory to the 'Gentlemen's Agreement'?", ["B.Ramakrishna Rao", "M.Hanumantha Rao", "K.V.Ranga Reddy", "M.Chenna Reddy"]),
+ (159, "A girl named 'X' starts her walk towards her home. Firstly she walked 6 m in the north direction then she turned right and walked 2 m. Then she turned left and walked 4 m straight. Finally, she turned right and walked 2 m and reached home.\nIn which direction she is facing when she reached home?", ["East", "North", "South", "West"]),
+ (160, "Select the set of letters and numbers that when sequentially placed in the blanks of the given series will complete the series.\nab _ c _ abb4 _ caa _ b _ _ 8ccc", ["2acabb", "1abccb", "2bbcca", "2abcab"]),
+ (161, "If A denotes '+', B denotes '×', C denotes '-' and D denotes '÷', then what will come in place of '?' in the following equation?\n(14 B 5) D 2 A (18 D 9) B 6 C 21 A (24 B 2) = ?", ["76", "85", "74", "94"]),
+ (162, "E, F, G, H, J, K and L are seven friends sitting in a straight line facing north, but not necessarily in the same order. J sits in the middle of the row. G sits at one of the extreme ends of the row. F does not sit at any of the extreme ends of the row. H sits third to the left of L, who is not the neighbour of E. F sits on the immediate left of K.\nWhich of the following pairs are the immediate neighbours of H?", ["E, G", "J, L", "E, F", "G, K"]),
+ (163, "Introducing a woman, Rohan tells Shayam, \"She has a son and a daughter. I am the maternal uncle of her daughter's daughter.\"\nHow is the woman related to Rohan?", ["Mother's mother", "Mother's Sister", "Sister", "Mother"]),
+ (164, "Mixed economy means:", ["Existence of both small and large industries", "Existence of both private and public sectors", "Existence of both primary and secondary sectors", "None of the above"]),
+ (165, "The Net National Product at Market Price (N.N.P<sub>M.P</sub>) is:", ["Gross National Product at Market Price - Net Income from abroad", "Gross National Product at Market Price - Transfer Payments", "Gross National Product at Market Price - Depreciation", "Gross National Product at Market Price - Subsidies"]),
+]

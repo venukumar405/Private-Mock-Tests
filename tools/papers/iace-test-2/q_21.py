@@ -1,0 +1,10 @@
+from helpers import ml
+Q = [
+ (166, "Match list-I with list-II and select the correct answer using the code given below the lists:" + ml(["A) SDG - 10", "B) SDG - 13", "C) SDG - 14", "D) SDG - 15"], ["1. Climate Action", "2. Life on Land", "3. Reduced inequalities", "4. Life below water"], "List - I (Sustainable Development Goal)", "List - II (Related With)"), ["A-3, B-2, C-4, D-1", "A-2, B-3, C-1, D-4", "A-3, B-1, C-4, D-2", "A-1, B-2, C-3, D-4"]),
+ (167, "What is the policy measure adopted by the Government of India to improve the system of agricultural marketing?", ["Public Distribution System (PDS)", "Minimum Support Price (MSP)", "Maintenance of Buffer Stock", "More than one of the above"]),
+ (168, "National Horticulture Mission was launched in which of the following Five Year Plan?", ["Eleventh Five Year Plan", "Tenth Five Year Plan", "Ninth Five Year Plan", "None of the above"]),
+ (169, "Which of the following is not an instrument of fiscal policy?", ["Tax", "Government Expenditure", "Bank Rate", "Public Borrowings"]),
+ (170, "Which of the following statement(s) is/are correct about 'Make in India' Programme?\nA) \"Make in India\" Programme was launched in the year 2014.\nB) It aims at encouraging companies for manufacturing in India and facilitating investment.\nSelect the correct answer from the code given below.", ["Both A and B", "A Only", "Neither A nor B", "B Only"]),
+ (171, "Match List-I with List-II and select the correct answer using the code given below:" + ml(["A) First", "B) Second", "C) Third", "D) Fourth"], ["1. S.Chakravarty Model", "2. Harrod-Domar Model", "3. Ashok Rudra Model", "4. Mahalanobis Model"], "List - I (Five Year Plan)", "List - II (Applied Growth Model)"), ["A-1, B-3, C-2, D-4", "A-2, B-4, C-1, D-3", "A-3, B-1, C-2, D-4", "A-2, B-1, C-4, D-3"]),
+ (172, "Arrange the following is chronological order:\nA) Nationalization of 14 major banks\nB) Nationalization of SBI\nC) Nationalization of RBI\nD) Nationalization of LIC", ["C, D, B, A", "C, B, D, A", "B, C, D, A", "C, B, A, D"]),
+]
