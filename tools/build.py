@@ -114,7 +114,7 @@ for s in subj:
     rows += "<tr><td>%s</td><td class='n'>%s</td><td class='n'>%d</td></tr>" % (s, rng, sum(1 for q in Q if q["sec"] == s))
 
 tpl = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "template.html")).read()
-nav = '<script src="nav.js?v=6"></script>' if navmode == "public" else '<script src="nav.js?v=1"></script>'
+nav = '<script src="nav.js?v=6"></script>' if navmode == "public" else '<script src="nav.js?v=2"></script>'
 back = ''
 page = (tpl.replace("%%TITLE%%", html.escape(title)).replace("%%ROWS%%", rows).replace("%%N%%", str(N))
         .replace("%%Q%%", json.dumps(Q, ensure_ascii=False).replace("</", "<\\/"))
