@@ -46,14 +46,21 @@
     back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg>'
   };
   // ── The one list of tests. To add a test, add one line here; the home page cards and this menu both use it. ──
+  // ── The one list of tests. To add a test, add one line here; the home-page sections/cards and this menu all use it.
+  //    The third field is the section (institute); a new name makes a new section. ──
   const TESTS = window.PMT_TESTS = [
-    // [title, page, institute, date/note]
-    ["IACE Test 1", "iace-test-1.html", "IACE", "Full mock · 200 Qs · 3 hrs"],
-    ["IACE Test 2", "iace-test-2.html", "IACE", "Full mock · 200 Qs · 3 hrs"],
+    // [title, page, section, note]
+    ["IACE Test 1", "iace-test-1.html", "IACE", "Full mock test"],
+    ["IACE Test 2", "iace-test-2.html", "IACE", "Full mock test"],
+    ["I Rise Test 1", "i-rise-test-1.html", "I Rise", "Full mock test"],
   ];
+  const SECTION_COLOURS = window.PMT_COLOURS = { "IACE": "#1e40af", "I Rise": "#0f766e" };
+  const chipOf = (t, sec) => (sec || "").replace(/[^A-Za-z]/g, "").slice(0, 2).toUpperCase() + t.replace(/\D+/g, "");
+  window.PMT_CHIP = chipOf;
+  const sections = [...new Set(TESTS.map(t => t[2]))];
   const MENU = [
     ["Home", [["All tests", "", "#1e40af", "⌂"]]],
-    ["Mock tests", TESTS.map(([t, href]) => [t, href, "#334155", t.replace(/\D+/g, "") ? "T" + t.replace(/\D+/g, "") : "T"])]
+    ...sections.map(sec => [sec, TESTS.filter(t => t[2] === sec).map(([t, href]) => [t, href, SECTION_COLOURS[sec] || "#334155", chipOf(t, sec)])])
   ];
 
   const hook = () => window.PCNAV || {};

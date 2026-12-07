@@ -121,16 +121,16 @@ function render(){
  const i=st.cur,q=Q[i];st.vis[i]=true;
  $("qno").textContent="Question "+(i+1)+" of "+N;$("qsec").textContent=q.sec;
  $("qbody").innerHTML=(q.p?`<details class="psg" open><summary>Read the passage</summary>${P[q.p]}</details>`:"")+q.h;
- $("opts").innerHTML=q.o.map((o,j)=>{let c="opt";if(st.done){if(j+1===q.a)c+=" right";else if(st.ans[i]===j+1)c+=" wrong"}else if(st.ans[i]===j+1)c+=" sel";
+ $("opts").innerHTML=q.o.map((o,j)=>{let c="opt";if(st.done){if(j+1===q.a)c+=" right";else if(st.ans[i]===j+1)c+=(q.a===0?" sel":" wrong")}else if(st.ans[i]===j+1)c+=" sel";
   return `<button class="${c}" data-j="${j+1}"><span class="k">${j+1}</span><span>${o}</span></button>`}).join("");
  if(!st.done)$("opts").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{st.ans[i]=+b.dataset.j;save();render()});
  $("exp").classList.toggle("hide",!st.done);
- if(st.done){const u=st.ans[i],cls=u?(u===q.a?"ok":"bad"):"na";$("exp").className="exp "+cls;$("exp").innerHTML=`<div class="vd"><b>Correct answer: (${q.a})</b> ${u?(u===q.a?"— you got it right (+1).":"— you chose ("+u+"), −0.2."):"— not attempted (0)."}</div>`+(q.x?`<h5>Explanation</h5><p>${q.x}</p>`:"")+(q.l&&q.l.length?`<h5>Learn more</h5><ul>${q.l.map(s=>`<li>${s}</li>`).join("")}</ul>`:"")}
+ if(st.done){const u=st.ans[i],cls=q.a===0?"ok":u?(u===q.a?"ok":"bad"):"na";$("exp").className="exp "+cls;$("exp").innerHTML=(q.a===0?`<div class="vd"><b>Question cancelled</b> — the official key gives no answer (*), so +1 is given to every candidate.</div>`:`<div class="vd"><b>Correct answer: (${q.a})</b> ${u?(u===q.a?"— you got it right (+1).":"— you chose ("+u+"), −0.2."):"— not attempted (0)."}</div>`)+(q.x?`<h5>Explanation</h5><p>${q.x}</p>`:"")+(q.l&&q.l.length?`<h5>Learn more</h5><ul>${q.l.map(s=>`<li>${s}</li>`).join("")}</ul>`:"")}
  $("mark").classList.toggle("hide",st.done);$("clear").classList.toggle("hide",st.done);
  $("mark").textContent=st.rev[i]?"Unmark review":"Mark for review";
  tabs();pal();save()}
 function pal(){
- const idx=[...Array(N).keys()].filter(i=>!st.done||reviewFilter==="all"||(reviewFilter==="wrong"&&st.ans[i]&&st.ans[i]!==Q[i].a)||(reviewFilter==="skip"&&!st.ans[i]));
+ const idx=[...Array(N).keys()].filter(i=>!st.done||reviewFilter==="all"||(reviewFilter==="wrong"&&st.ans[i]&&Q[i].a&&st.ans[i]!==Q[i].a)||(reviewFilter==="skip"&&!st.ans[i]));
  $("grid").innerHTML=idx.map(i=>{let c=[];if(st.done){c.push(!st.ans[i]?"":st.ans[i]===Q[i].a?"ok":"no")}else{if(st.ans[i])c.push("a");if(st.rev[i])c.push("r");if(st.vis[i])c.push("v")}
   if(i===st.cur)c.push("cur");return `<button class="${c.join(" ")}" data-i="${i}">${i+1}</button>`}).join("");
  $("grid").querySelectorAll("button").forEach(b=>b.onclick=()=>go(+b.dataset.i));
@@ -144,13 +144,13 @@ function start(){if(!st.started){st.started=true;st.end=Date.now()+DUR*1000}else
 function finish(){st.done=true;st.left=Math.max(0,st.left);clearInterval(timer);save();result()}
 function result(){
  let c=0,w=0;const per={};SUBJ.forEach(s=>per[s]={c:0,w:0,n:0});
- Q.forEach((q,i)=>{const p=per[q.sec];p.n++;if(!st.ans[i])return;if(st.ans[i]===q.a){c++;p.c++}else{w++;p.w++}});
+ Q.forEach((q,i)=>{const p=per[q.sec];p.n++;if(q.a===0){c++;p.c++;return}if(!st.ans[i])return;if(st.ans[i]===q.a){c++;p.c++}else{w++;p.w++}});
  const sc=(c-0.2*w);$("tm").classList.add("hide");st.score=+sc.toFixed(1);save();
  $("rbig").innerHTML=`<div class="score"><b>${sc.toFixed(1)}</b>score out of ${N}</div><div><b>${c}</b>correct (+${c})</div><div><b>${w}</b>wrong (−${(0.2*w).toFixed(1)})</div><div><b>${N-c-w}</b>not attempted</div>`;
  $("rsec").innerHTML=`<thead><tr><th>Subject</th><th>Qs</th><th>Correct</th><th>Wrong</th><th>Score</th><th style="width:30%">Accuracy</th></tr></thead><tbody>`+
   SUBJ.map(s=>{const p=per[s],v=p.c-0.2*p.w,acc=p.c+p.w?Math.round(100*p.c/(p.c+p.w)):0;return `<tr><td>${s}</td><td class="n">${p.n}</td><td class="n">${p.c}</td><td class="n">${p.w}</td><td class="n">${v.toFixed(1)}</td><td><div class="bar"><i style="width:${acc}%"></i></div> ${acc}%</td></tr>`}).join("")+"</tbody>";
  show("result")}
-function review(f){reviewFilter=f;show("exam");const first=[...Array(N).keys()].find(i=>f==="all"||(f==="wrong"&&st.ans[i]&&st.ans[i]!==Q[i].a)||(f==="skip"&&!st.ans[i]));go(first??0)}
+function review(f){reviewFilter=f;show("exam");const first=[...Array(N).keys()].find(i=>f==="all"||(f==="wrong"&&st.ans[i]&&Q[i].a&&st.ans[i]!==Q[i].a)||(f==="skip"&&!st.ans[i]));go(first??0)}
 $("startbtn").onclick=start;
 $("prev").onclick=()=>go(st.cur-1);$("next").onclick=()=>go(st.cur+1);
 $("clear").onclick=()=>{st.ans[st.cur]=0;render()};

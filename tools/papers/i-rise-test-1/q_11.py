@@ -1,0 +1,11 @@
+from helpers import ml
+Q = [
+ (112, "Consider the following statements regarding the significance of Girnar Hills:\n1. Girnar Hills are situated on the Kathiawar Peninsula of Southwestern Gujarat.\n2. Girnar is a revered pilgrimage site associated with both Jainism and Hinduism.\nWhich of the statements given above is/are correct?", ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"]),
+ (113, "Which major mountain pass in the Greater Himalayas connects Srinagar to Leh and serves as a vital strategic route across the Zaskar Range?", ["Nathu La", "Zoji La", "Shipki La", "Jelep La"]),
+ (114, "Who designed the iconic Arts College building of Osmania University, and which country did he belong to?", ["Vincent Esch - United Kingdom", "Ernest Jaspar - Belgium", "Patrick Geddes - Scotland", "Le Corbusier - France"]),
+ (115, "Match the following." + ml(["a) Mizan", "b) Rayyat", "c) Nilagiri", "d) Shobha"], ["1) Shabnavis Venkata Rama Narasimha Rao", "2) Devulapalli Ramanuja Rao", "3) Adavi Bapiraju", "4) Mandamula Narsing Rao"], "List-I (Newspaper / Magazine)", "List-II (Editor / Founder)"), ["a-3, b-4, c-1, d-2", "a-4, b-3, c-1, d-2", "a-3, b-1, c-4, d-2", "a-2, b-4, c-1, d-3"]),
+ (116, "Arrange the following historical events of Hyderabad State in chronological order:\n1. Death of Turrebaz Khan\n2. Great Musi Floods\n3. Wahhabi Movement in Hyderabad\n4. Appointment of Salar Jung I as Diwan", ["3, 4, 2, 1", "3, 4, 1, 2", "4, 3, 1, 2", "1, 3, 4, 2"]),
+ (117, "Doddi Komuraiah, the first martyr of the Telangana Peasant Armed Struggle, was killed on which of the following dates?", ["June 4, 1946", "July 4, 1946", "August 4, 1946", "July 4, 1947"]),
+ (118, "Consider the following statements regarding the Satavahana ruler Gautamiputra Satakarni:\n1. He is traditionally credited with starting the Shalivahana Shaka era in 78 CE.\n2. He bore the title Trisamudra Toya Pitavahana\n3. The Dakshina Torana of the Sanchi Stupa was constructed during his reign.\nWhich of the statements given above is/are correct?", ["1 and 2 only", "2 and 3 only", "1 and 3 only", "All of the above"]),
+ (119, "The famous Sri Ujjaini Mahankali Temple in Secunderabad was constructed in 1815 CE by which of the following individuals?", ["Suriti Appaiah", "Raja Chandulal", "Akkanna and Madanna", "Sikandar Jah"]),
+]

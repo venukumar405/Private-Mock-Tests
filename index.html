@@ -44,6 +44,9 @@ a{color:var(--prit)}
 .test a.go:hover{background:#1b3a9e}
 .test a.go.sec{background:var(--card);color:var(--prit);border:1px solid var(--line)}
 a:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+.note{color:var(--mut);font-size:14px;margin:0 4px 14px}
+.sec .sh{display:flex;align-items:center;gap:10px;margin-bottom:14px}.sec .sh h3{margin:0;font-size:19px}
+.sec .bar{width:6px;height:24px;border-radius:3px}.sec .cnt{margin-left:auto;font-size:12.5px;color:var(--mut);background:var(--soft);padding:3px 10px;border-radius:99px}
 ol.ins{padding-left:22px;margin:8px 0 0;font-size:14.5px}ol.ins li{margin:5px 0}
 @media(max-width:640px){.qs{grid-template-columns:repeat(2,1fr)}.hero h2{font-size:22px}}
 </style>
@@ -59,11 +62,8 @@ ol.ins{padding-left:22px;margin:8px 0 0;font-size:14.5px}ol.ins li{margin:5px 0}
     <div class="qs" id="qs"></div>
   </section>
 
-  <section class="card">
-    <h3>Choose a test</h3>
-    <p class="sub">+1 for a correct answer, −0.2 for a wrong answer, 0 if not attempted. Your answers are saved on this device, so you can close the page and continue later.</p>
-    <div class="tests" id="tests"></div>
-  </section>
+  <p class="note">+1 for a correct answer, −0.2 for a wrong answer, 0 if not attempted. Your answers are saved on this device, so you can close the page and continue later.</p>
+  <div id="sections"></div>
 
   <section class="card">
     <h3>How each test works</h3>
@@ -81,8 +81,8 @@ ol.ins{padding-left:22px;margin:8px 0 0;font-size:14.5px}ol.ins li{margin:5px 0}
   const T = window.PMT_TESTS || [];
   const get = f => { try { return JSON.parse(localStorage.getItem("pvt-" + f.replace(/\.html$/, ""))) || null; } catch (e) { return null; } };
   let done = 0, best = null, going = 0;
-  document.getElementById("tests").innerHTML = T.map(([title, href, inst, note]) => {
-    const s = get(href), n = title.replace(/\D+/g, "");
+  const card = ([title, href, sec, note]) => {
+    const s = get(href), chip = (window.PMT_CHIP || (t => "T"))(title, sec), col = (window.PMT_COLOURS || {})[sec] || "#1e40af";
     let pills = `<span class="pill">200 Qs</span><span class="pill">3 hrs</span><span class="pill">+1 / −0.2</span>`, btn = "Start test", cls = "go";
     if (s && s.done) {
       done++; const sc = typeof s.score === "number" ? s.score : null;
@@ -92,7 +92,12 @@ ol.ins{padding-left:22px;margin:8px 0 0;font-size:14.5px}ol.ins li{margin:5px 0}
       going++; const a = (s.ans || []).filter(Boolean).length;
       pills += `<span class="pill w">In progress · ${a} answered</span>`; btn = "Resume test";
     }
-    return `<div class="test"><div class="top"><span class="chip">${n ? "T" + n : "T"}</span><h4>${title}<small>${inst} · ${note}</small></h4></div><div class="pills">${pills}</div><a class="${cls}" href="${href}">${btn}</a></div>`;
+    return `<div class="test"><div class="top"><span class="chip" style="background:${col}">${chip}</span><h4>${title}<small>${sec} · ${note}</small></h4></div><div class="pills">${pills}</div><a class="${cls}" href="${href}">${btn}</a></div>`;
+  };
+  const secs = [...new Set(T.map(t => t[2]))];
+  document.getElementById("sections").innerHTML = secs.map(sec => {
+    const list = T.filter(t => t[2] === sec), col = (window.PMT_COLOURS || {})[sec] || "#1e40af";
+    return `<section class="card sec" id="sec-${sec.replace(/\W+/g, "-").toLowerCase()}"><div class="sh"><span class="bar" style="background:${col}"></span><h3>${sec}</h3><span class="cnt">${list.length} test${list.length > 1 ? "s" : ""}</span></div><div class="tests">${list.map(card).join("")}</div></section>`;
   }).join("");
   document.getElementById("qs").innerHTML =
     `<div><b>${T.length}</b><span>tests available</span></div><div><b>${done}</b><span>completed</span></div>` +
