@@ -5,12 +5,13 @@
 <style>
 /* exam hall, calm and exact · an OMR/CBT console · police navy + khaki accent · Noto Sans */
 :root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#0f1420);--card:light-dark(#fff,#171e2c);--ink:light-dark(#141a26,#e6e9ef);
---mut:light-dark(#5b6476,#9aa3b5);--line:light-dark(#dfe3ea,#2a3346);--nav:#14295c;--acc:#b8860b;--ok:#15803d;--bad:#c0262d;--rev:#7c3aed;--ans:#15803d}
+--mut:light-dark(#5b6476,#9aa3b5);--line:light-dark(#dfe3ea,#2a3346);--nav:#0f2350;--acc:#b8860b;--ok:#15803d;--bad:#c0262d;--rev:#7c3aed;--ans:#15803d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
 header{background:var(--nav);color:#fff;padding:12px max(3vw,14px);display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
 header h1{font-size:17px;margin:0;flex:1}
+@media(max-width:560px){header{gap:8px;padding:8px 10px}header h1{font-size:15px;white-space:nowrap;flex:1 0 auto}.tm{margin-left:auto}.tm{font-size:16px;padding:4px 8px}#submit{min-height:38px;padding:6px 12px;margin-left:auto}}
 header a.home{color:#fff;text-decoration:none;font-size:14px;border:1px solid #ffffff55;border-radius:8px;padding:6px 10px}
 .tm{font:700 20px ui-monospace,monospace;background:#0b1a3d;padding:4px 12px;border-radius:8px}
 .tm.low{background:var(--bad)}
@@ -59,7 +60,12 @@ table.ml th{background:light-dark(#eef1f6,#1f2738)}
 .grid button.ok{background:var(--ok);color:#fff}.grid button.no{background:var(--bad);color:#fff}
 .leg{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:12.5px;color:var(--mut);margin:10px 0}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .cnt{font-size:13.5px;margin:6px 0 10px;color:var(--mut)}
-.exp{margin-top:12px;padding:10px 12px;border-radius:8px;background:light-dark(#f0fdf4,#0f2a1a);font-size:15px}
+.exp{margin-top:14px;padding:12px 14px;border-radius:10px;background:light-dark(#f8fafc,#111a2c);border:1px solid light-dark(#e2e8f0,#24304a);border-left:4px solid #64748b;font-size:15px;line-height:1.55}
+.exp.ok{border-left-color:#15803d}.exp.bad{border-left-color:#b91c1c}
+.exp .vd{padding-bottom:8px;margin-bottom:4px;border-bottom:1px solid light-dark(#e2e8f0,#24304a)}
+.exp.ok .vd b{color:light-dark(#15803d,#4ade80)}.exp.bad .vd b{color:light-dark(#b91c1c,#f87171)}
+.exp h5{margin:10px 0 4px;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:light-dark(#475569,#94a3b8)}
+.exp p{margin:0}.exp ul{margin:0;padding-left:20px}.exp li{margin:3px 0}
 .big{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}.big div{flex:1 1 140px;border:1px solid var(--line);border-radius:10px;padding:12px}
 .big b{display:block;font-size:clamp(26px,5vw,40px);line-height:1.1}
 .score b{color:var(--nav)}
@@ -70,7 +76,7 @@ table.ml th{background:light-dark(#eef1f6,#1f2738)}
 @media(max-width:900px){.exam{grid-template-columns:1fr}.pal{position:static}.grid{grid-template-columns:repeat(10,1fr);max-height:none}}
 @media(max-width:520px){.grid{grid-template-columns:repeat(7,1fr)}.intro h2{font-size:24px}header h1{font-size:15px}}
 </style></head><body>
-<header>%%BACK%%<h1>%%TITLE%%</h1><span class="tm hide" id="tm">3:00:00</span><button class="acc" id="submit">Submit</button></header>
+<header>%%BACK%%<h1>%%TITLE%%</h1><span class="tm hide" id="tm">3:00:00</span><button class="acc hide" id="submit">Submit</button></header>
 <main>
 <section id="intro" class="card intro">
  <h2>%%TITLE%% · %%N%% questions · 3 hours</h2>
@@ -107,7 +113,7 @@ const $=id=>document.getElementById(id);
 let timer=null, reviewFilter="all";
 function fmt(s){s=Math.max(0,s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h+":"+String(m).padStart(2,"0")+":"+String(x).padStart(2,"0")}
 function secOf(i){return SECS.findIndex(s=>i>=s[1]&&i<=s[2])}
-function show(v){["intro","exam","result"].forEach(k=>$(k).classList.toggle("hide",k!==v));window.scrollTo(0,0)}
+function show(v){["intro","exam","result"].forEach(k=>$(k).classList.toggle("hide",k!==v));$("submit").classList.toggle("hide",v!=="exam");$("submit").textContent=st.done?"View result":"Submit";window.scrollTo(0,0)}
 function tabs(){$("tabs").innerHTML=SECS.map((s,k)=>`<button data-k="${k}" class="${secOf(st.cur)===k?"on":""}">${s[0]} (${s[1]+1}–${s[2]+1})</button>`).join("");
  $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>go(SECS[+b.dataset.k][1]));
  const on=$("tabs").querySelector(".on");if(on)on.scrollIntoView({block:"nearest",inline:"nearest"})}
@@ -119,7 +125,7 @@ function render(){
   return `<button class="${c}" data-j="${j+1}"><span class="k">${j+1}</span><span>${o}</span></button>`}).join("");
  if(!st.done)$("opts").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{st.ans[i]=+b.dataset.j;save();render()});
  $("exp").classList.toggle("hide",!st.done);
- if(st.done){const u=st.ans[i];$("exp").innerHTML=`<b>Key: (${q.a})</b> ${u?(u===q.a?"— you got it right (+1).":"— you chose ("+u+"), −0.2."):"— not attempted (0)."}`}
+ if(st.done){const u=st.ans[i],cls=u?(u===q.a?"ok":"bad"):"na";$("exp").className="exp "+cls;$("exp").innerHTML=`<div class="vd"><b>Correct answer: (${q.a})</b> ${u?(u===q.a?"— you got it right (+1).":"— you chose ("+u+"), −0.2."):"— not attempted (0)."}</div>`+(q.x?`<h5>Explanation</h5><p>${q.x}</p>`:"")+(q.l&&q.l.length?`<h5>Learn more</h5><ul>${q.l.map(s=>`<li>${s}</li>`).join("")}</ul>`:"")}
  $("mark").classList.toggle("hide",st.done);$("clear").classList.toggle("hide",st.done);
  $("mark").textContent=st.rev[i]?"Unmark review":"Mark for review";
  tabs();pal();save()}
@@ -139,7 +145,7 @@ function finish(){st.done=true;st.left=Math.max(0,st.left);clearInterval(timer);
 function result(){
  let c=0,w=0;const per={};SUBJ.forEach(s=>per[s]={c:0,w:0,n:0});
  Q.forEach((q,i)=>{const p=per[q.sec];p.n++;if(!st.ans[i])return;if(st.ans[i]===q.a){c++;p.c++}else{w++;p.w++}});
- const sc=(c-0.2*w);st.score=+sc.toFixed(1);save();$("tm").classList.add("hide");
+ const sc=(c-0.2*w);$("tm").classList.add("hide");st.score=+sc.toFixed(1);save();
  $("rbig").innerHTML=`<div class="score"><b>${sc.toFixed(1)}</b>score out of ${N}</div><div><b>${c}</b>correct (+${c})</div><div><b>${w}</b>wrong (−${(0.2*w).toFixed(1)})</div><div><b>${N-c-w}</b>not attempted</div>`;
  $("rsec").innerHTML=`<thead><tr><th>Subject</th><th>Qs</th><th>Correct</th><th>Wrong</th><th>Score</th><th style="width:30%">Accuracy</th></tr></thead><tbody>`+
   SUBJ.map(s=>{const p=per[s],v=p.c-0.2*p.w,acc=p.c+p.w?Math.round(100*p.c/(p.c+p.w)):0;return `<tr><td>${s}</td><td class="n">${p.n}</td><td class="n">${p.c}</td><td class="n">${p.w}</td><td class="n">${v.toFixed(1)}</td><td><div class="bar"><i style="width:${acc}%"></i></div> ${acc}%</td></tr>`}).join("")+"</tbody>";
@@ -158,6 +164,11 @@ document.addEventListener("keydown",e=>{if($("exam").classList.contains("hide"))
 st.end=0;
 $("tm").textContent=fmt(st.left);
 if(st.done){result()}else if(st.started){$("startbtn").textContent="Resume test ("+fmt(st.left)+" left)"}
+window.PCNAV={back(){const inExam=!$("exam").classList.contains("hide");
+ if(inExam&&st.done){show("result");return}
+ if(inExam&&!st.done&&!confirm("Leave this test? Your answers are saved on this device and the timer pauses until you come back."))return;
+ let r=null;try{r=document.referrer?new URL(document.referrer):null}catch(e){}
+ location.href=r&&r.origin===location.origin&&r.pathname!==location.pathname?r.href:"./"}};
 }
 </script>
 %%NAV%%

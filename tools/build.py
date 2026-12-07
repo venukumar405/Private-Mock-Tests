@@ -19,6 +19,9 @@ for f in sorted(os.listdir(test_dir)):
         for k, v in vars(m).items():
             if re.match(r"PASSAGE\d+$", k): passages["P" + k[7:]] = v
 keym = load(os.path.join(test_dir, "key.py"))
+EXP = {}
+for f in sorted(os.listdir(test_dir)):
+    if re.match(r"x_\d+\.py$", f): EXP.update(load(os.path.join(test_dir, f)).E)
 N = len(keym.KEY)
 missing = [i for i in range(1, N + 1) if i not in qs]
 assert not missing, f"missing questions: {missing}"
@@ -90,6 +93,9 @@ for n in range(1, N + 1):
     pid, h = stem_html(stem)
     q = {"sec": keym.subject(n), "h": h, "o": [opt_html(o) for o in opts], "a": keym.KEY[n - 1]}
     if pid: q["p"] = pid
+    if n in EXP:
+        x, pts = EXP[n]
+        q["x"] = html.escape(x, quote=False); q["l"] = [html.escape(t, quote=False) for t in pts]
     Q.append(q)
 
 P = {k: "".join("<p>%s</p>" % esc_amp(x) for x in v.split("\n")) for k, v in passages.items()}
@@ -108,8 +114,8 @@ for s in subj:
     rows += "<tr><td>%s</td><td class='n'>%s</td><td class='n'>%d</td></tr>" % (s, rng, sum(1 for q in Q if q["sec"] == s))
 
 tpl = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "template.html")).read()
-nav = '<script src="nav.js?v=5"></script>' if navmode == "public" else '<script>/* private */</script>'
-back = '' if navmode == "public" else '<a class="home" href="./">← All tests</a>'
+nav = '<script src="nav.js?v=6"></script>' if navmode == "public" else '<script src="nav.js?v=1"></script>'
+back = ''
 page = (tpl.replace("%%TITLE%%", html.escape(title)).replace("%%ROWS%%", rows).replace("%%N%%", str(N))
         .replace("%%Q%%", json.dumps(Q, ensure_ascii=False).replace("</", "<\\/"))
         .replace("%%P%%", json.dumps(P, ensure_ascii=False).replace("</", "<\\/"))
