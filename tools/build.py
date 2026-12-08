@@ -22,6 +22,9 @@ keym = load(os.path.join(test_dir, "key.py"))
 EXP = {}
 for f in sorted(os.listdir(test_dir)):
     if re.match(r"x_\d+\.py$", f): EXP.update(load(os.path.join(test_dir, f)).E)
+TEL = {}
+for f in sorted(os.listdir(test_dir)):
+    if re.match(r"t_\d+\.py$", f): TEL.update(load(os.path.join(test_dir, f)).T)
 N = len(keym.KEY)
 missing = [i for i in range(1, N + 1) if i not in qs]
 assert not missing, f"missing questions: {missing}"
@@ -31,7 +34,7 @@ def esc_amp(s):  # escape bare & and stray < that are not our tags
     return s
 
 def frac(s):
-    return re.sub(r"\{(\d+)/(\d+)\}", r'<span class="fr"><sup>\1</sup><sub>\2</sub></span>', s)
+    return re.sub(r"\{([0-9A-Za-z]+)/((?:[0-9A-Za-z]|<sup>\d+</sup>)+)\}", r'<span class="fr"><sup>\1</sup><sub>\2</sub></span>', s)
 
 def box(cells):
     c = [html.escape(x) for x in cells.split(",")]
@@ -93,12 +96,19 @@ for n in range(1, N + 1):
     pid, h = stem_html(stem)
     q = {"sec": keym.subject(n), "h": h, "o": [opt_html(o) for o in opts], "a": keym.KEY[n - 1]}
     if pid: q["p"] = pid
+    if n in TEL:
+        ts, to = TEL[n]
+        q["ht"] = stem_html(ts)[1]
+        if to is not None:
+            assert len(to) == 4, ("telugu opts", n)
+            q["ot"] = [opt_html(o) for o in to]
     if n in EXP:
         x, pts = EXP[n]
         q["x"] = html.escape(x, quote=False); q["l"] = [html.escape(t, quote=False) for t in pts]
     Q.append(q)
 
 P = {k: "".join("<p>%s</p>" % esc_amp(x) for x in v.split("\n")) for k, v in passages.items()}
+print("telugu:", sum(1 for q in Q if "ht" in q), "questions")
 
 # contiguous blocks for tabs, subjects for results
 SECS = []

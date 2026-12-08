@@ -30,7 +30,7 @@ table.sec td.n{text-align:right;font-variant-numeric:tabular-nums}
 .exam{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}.tabs button{flex:none;font-size:13px;min-height:36px;padding:6px 10px}
 .tabs button.on{background:var(--nav);color:#fff;border-color:var(--nav)}
-.qhead{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:14px;margin-bottom:8px}
+.qhead{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;color:var(--mut);font-size:14px;margin-bottom:8px}
 .st{font-size:17px;font-weight:600;margin:0 0 8px}.sl p{margin:3px 0 3px 4px}
 table.ml{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}table.ml th,table.ml td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
 table.ml th{background:light-dark(#eef1f6,#1f2738)}
@@ -75,6 +75,12 @@ table.ml th{background:light-dark(#eef1f6,#1f2738)}
 .modal .card{max-width:440px}
 @media(max-width:900px){.exam{grid-template-columns:1fr}.pal{position:static}.grid{grid-template-columns:repeat(10,1fr);max-height:none}}
 @media(max-width:520px){.grid{grid-template-columns:repeat(7,1fr)}.intro h2{font-size:24px}header h1{font-size:15px}}
+#qsec{margin-left:auto}
+.lang{display:inline-flex;border:1px solid light-dark(#cbd5e1,#334155);border-radius:8px;overflow:hidden;flex:none}
+.lang button{border:0;background:transparent;color:inherit;font:600 13px/1 system-ui,sans-serif;padding:7px 11px;min-height:32px;cursor:pointer}
+.lang button[lang=te]{font-family:"Noto Sans Telugu","Nirmala UI",Gautami,"Mallanna",system-ui,sans-serif}
+.lang button.on{background:var(--nav);color:#fff}
+.te{font-family:"Noto Sans Telugu","Nirmala UI",Gautami,"Mallanna",system-ui,sans-serif;line-height:1.75}
 </style></head><body>
 <header>%%BACK%%<h1>%%TITLE%%</h1><span class="tm hide" id="tm">3:00:00</span><button class="acc hide" id="submit">Submit</button></header>
 <main>
@@ -88,7 +94,7 @@ table.ml th{background:light-dark(#eef1f6,#1f2738)}
 <section id="exam" class="hide">
  <div class="tabs" id="tabs"></div>
  <div class="exam">
-  <div class="card"><div class="qhead"><b id="qno"></b><span id="qsec"></span></div><div id="qbody"></div><div class="opts" id="opts"></div><div class="exp hide" id="exp"></div>
+  <div class="card"><div class="qhead"><b id="qno"></b><span id="qsec"></span><span class="lang" role="group" aria-label="Question language"><button data-l="en">English</button><button data-l="te" lang="te">తెలుగు</button></span></div><div id="qbody"></div><div class="opts" id="opts"></div><div class="exp hide" id="exp"></div>
    <div class="ctl"><button id="prev">← Previous</button><button id="mark">Mark for review</button><button id="clear">Clear response</button><button class="pri" id="next">Save &amp; next →</button></div></div>
   <aside class="card pal"><h3>Question palette</h3><p class="cnt" id="cnt"></p>
    <div class="leg"><span><i style="background:var(--ans)"></i>Answered</span><span><i style="background:var(--rev)"></i>Marked</span><span><i style="border:2px solid var(--bad)"></i>Seen, not answered</span></div>
@@ -110,6 +116,8 @@ let st=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.ans&&s.ans.length===N)st=s}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
+let LANG="en";try{LANG=localStorage.getItem("pmt-lang")==="te"?"te":"en"}catch(e){}
+document.addEventListener("click",e=>{const b=e.target.closest(".lang button");if(!b)return;LANG=b.dataset.l;try{localStorage.setItem("pmt-lang",LANG)}catch(e){}render()});
 let timer=null, reviewFilter="all";
 function fmt(s){s=Math.max(0,s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h+":"+String(m).padStart(2,"0")+":"+String(x).padStart(2,"0")}
 function secOf(i){return SECS.findIndex(s=>i>=s[1]&&i<=s[2])}
@@ -120,8 +128,10 @@ function tabs(){$("tabs").innerHTML=SECS.map((s,k)=>`<button data-k="${k}" class
 function render(){
  const i=st.cur,q=Q[i];st.vis[i]=true;
  $("qno").textContent="Question "+(i+1)+" of "+N;$("qsec").textContent=q.sec;
- $("qbody").innerHTML=(q.p?`<details class="psg" open><summary>Read the passage</summary>${P[q.p]}</details>`:"")+q.h;
- $("opts").innerHTML=q.o.map((o,j)=>{let c="opt";if(st.done){if(j+1===q.a)c+=" right";else if(st.ans[i]===j+1)c+=(q.a===0?" sel":" wrong")}else if(st.ans[i]===j+1)c+=" sel";
+ const te=LANG==="te"&&!!q.ht;$("qbody").classList.toggle("te",te);$("opts").classList.toggle("te",te);
+ document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===LANG));
+ $("qbody").innerHTML=(q.p?`<details class="psg" open><summary>Read the passage</summary>${P[q.p]}</details>`:"")+(te?q.ht:q.h);
+ $("opts").innerHTML=(te&&q.ot?q.ot:q.o).map((o,j)=>{let c="opt";if(st.done){if(j+1===q.a)c+=" right";else if(st.ans[i]===j+1)c+=(q.a===0?" sel":" wrong")}else if(st.ans[i]===j+1)c+=" sel";
   return `<button class="${c}" data-j="${j+1}"><span class="k">${j+1}</span><span>${o}</span></button>`}).join("");
  if(!st.done)$("opts").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{st.ans[i]=+b.dataset.j;save();render()});
  $("exp").classList.toggle("hide",!st.done);
