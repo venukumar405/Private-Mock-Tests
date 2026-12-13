@@ -10,7 +10,7 @@ E = {
 55: ("Sahara (Africa), Thar (India) and Gobi (Mongolia/China) are correctly paired deserts. The Kalahari Desert is in southern Africa, not America.",
     ["Kalahari: Botswana, Namibia, South Africa.", "Atacama is in South America (Chile).", "Thar is also called the Great Indian Desert."]),
 56: ("Each letter's position minus 3 gives its number, and the letters are swapped in pairs. DEER: D=1, E=2, E=2, R=15 → swap pairs (DE→ED, ER→RE) → 2 1 15 2 = 21152. HIGH: 5, 6, 4, 5 → 6 5 5 4. HEEL: H=5, E=2, E=2, L=9 → swap pairs → 2 5 9 2 = 2592.",
-    ["Step 1: alphabet position − 3 (A=1 → −2 is not used here).", "Step 2: swap the 1st–2nd and 3rd–4th letters.", "Always test the rule on both given examples."]),
+    ["Step 1: alphabet position − 3 (D=4 → 1, R=18 → 15).", "Step 2: swap the 1st–2nd and 3rd–4th letters.", "Always test the rule on both given examples."]),
 57: ("BEYOND letters in alphabetical order are B D E N O Y; then each vowel moves one step forward (E→F, O→P): B D F N P Y. PROMISE sorted is E I M O P R S → vowels +1: F J M P P R S.",
     ["Step 1: arrange letters alphabetically.", "Step 2: change only the vowels by +1.", "Always check the rule on the example word."]),
 58: ("Each letter is replaced by the digit sum of its position: A1, U21→3, S19→10, T20→2, E5, R18→9, E5 → 1 3 10 2 5 9 5. SETTING: S→10, E→5, T→2, T→2, I→9, N14→5, G→7 = 10522957.",
