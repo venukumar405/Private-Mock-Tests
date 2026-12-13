@@ -53,6 +53,7 @@
     ["IACE Test 1", "iace-test-1.html", "IACE", "Full mock test"],
     ["IACE Test 2", "iace-test-2.html", "IACE", "Full mock test"],
     ["I Rise Test 1", "i-rise-test-1.html", "I Rise", "Full mock test"],
+    ["I Rise Test 2", "i-rise-test-2.html", "I Rise", "Full mock test"],
   ];
   const SECTION_COLOURS = window.PMT_COLOURS = { "IACE": "#1e40af", "I Rise": "#0f766e" };
   const chipOf = (t, sec) => (sec || "").replace(/[^A-Za-z]/g, "").slice(0, 2).toUpperCase() + t.replace(/\D+/g, "");
